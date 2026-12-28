@@ -57,6 +57,12 @@ setTimeout(() => {
     // jsdom has no canvas — getContext() "not implemented" is a jsdom limitation, not an app error
     const realErrors = errors.filter(e => !String(e && e.message || e).includes("getContext"));
     if (realErrors.length) console.log("JS errors:", realErrors.map(e => String(e && e.message || e)));
+// Xgo new specifications v1000.0 checks
+check('spec v1000.0 in title and visible on page', d.title.includes('v1000.0') && d.body.textContent.includes('v1000.0'));
+check('spec left icon rail with labelled buttons', d.querySelectorAll('.xgo-rail button').length >= 4 && [...d.querySelectorAll('.xgo-rail button')].every(b => b.getAttribute('aria-label') && b.getAttribute('data-xgo-target')));
+check('spec help section: steps, honest limits, privacy, licence', !!d.getElementById('xgo-help') && d.getElementById('xgo-help').textContent.includes('How to use') && d.getElementById('xgo-help').textContent.includes('Honest limits') && d.getElementById('xgo-help').textContent.includes('privacy') && d.getElementById('xgo-help').textContent.includes('All Rights Reserved'));
+check('spec rail buttons click without throwing', (() => { try { d.querySelectorAll('.xgo-rail button').forEach(b => b.click()); return true; } catch (e) { return false; } })());
+check('spec phone-first css: viewport, rail padding, no overflow-x', !!d.querySelector('meta[name=viewport]') && html.includes('padding-left:56px') && html.includes('overflow-x:hidden') && html.includes('.xgo-rail{position:fixed;left:0'));
     check("no JS errors (canvas getContext is jsdom-only, not implemented in jsdom)", realErrors.length === 0);
   } catch (e) { fail++; console.log("FAIL exception", e.message); }
   console.log(`\n${pass} passed, ${fail} failed`);

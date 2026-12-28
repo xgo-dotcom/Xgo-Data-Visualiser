@@ -1,4 +1,4 @@
-# Xgo Data Visualiser
+# Xgo Data Visualiser — v1000.0
 
 Turn messy spreadsheets into interactive dashboards — in your browser, nothing uploaded anywhere.
 
@@ -48,3 +48,38 @@ Expected: all checks pass, 0 JS errors.
 ## Contribute
 
 Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
+
+## New specifications upgrade — v1000.0 (28 Dec 2026)
+
+Upgraded locally to the Xgo new specifications: version label **v1000.0** shown in the app, a left-hand scrolling icon rail (every button scrolls to the top, a section, or the help/limits section), phone-first responsive layout with no horizontal overflow at 390px, dark terminal professional design, and honest demo/starter limits stated in-app and here. This package stays separate and single-purpose.
+
+### How to use
+
+Open `index.html` in a browser (phone or desktop) — no build step.
+
+1. Paste CSV (first row = headers), upload a .csv file, or load the demo sales data.
+2. Tap Build dashboard to see totals, averages and row counts.
+3. Change Group by / Metric, switch bar/line/pie charts, and search/filter rows.
+4. Export the report (.txt) or the filtered CSV when you are happy with the view.
+
+### Honest limits
+
+Honest demo/starter tool, not a full BI platform. Charts are simple canvas drawings, and very large files (tens of thousands of rows) may be slow on a phone — keep to a few thousand rows.
+
+### Local & privacy
+
+Local only: your CSV is parsed in this browser and nothing is uploaded anywhere. No server, no account and no network calls.
+
+### Guide & promo
+
+Step-by-step guide picture: `guide.png`. Promo video: `promo.mp4`. Both are referenced for the GitHub package where they exist; they are not added by this local upgrade.
+
+### Tests
+
+Run `node test.js` (Node with jsdom available). All checks must pass with 0 JS errors before this package is called upgraded.
+
+### Permission rules & licence
+
+Ask first / open an issue before coding. Pull requests only, at least one approval, and moelzy merges. Publishing to GitHub/Gumroad needs moelzy's approval, in batches, with live links sent per section — do not push, delete, merge, or change visibility/licences without that approval.
+
+© Joel Garland / Xgo — All Rights Reserved. Do not copy, redistribute or use commercially without permission.
